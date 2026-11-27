@@ -1,0 +1,28 @@
+{
+  "name": "blyx-deadletter-replay",
+  "displayName": "Deadletter Replay for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Replay a dead-letter batch with an explicit per-message attempt budget and manual escalation.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/deadletter_replay.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-deadletter-replay.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+// Replay a dead-letter batch with an explicit per-message attempt budget and manual escalation.
+use std::cli;
+
+pub fn deadletter_replay_start() -> vector { [0, 0, 0] }
+
+pub fn deadletter_replay_step(snapshot: vector, event: str, value: f64) -> vector {
+    if len(snapshot) != 3 { return []; }
+    let phase = at(snapshot, 0);
+    let saved = at(snapshot, 1);
+    let previous = at(snapshot, 2);
+    if !(phase >= 0.0 && phase < 5.0 && phase % 1.0 == 0.0 && previous >= 0.0 && previous < 6.0 && previous % 1.0 == 0.0 && saved >= 0.0 && saved <= 9007199254740991.0 && saved % 1.0 == 0.0) { return []; }
+    if !(value >= 0.0 && value <= 1000000000.0 && value % 1.0 == 0.0) { return [phase, saved, 0]; }
+    // idle
+    if phase == 0.0 {
+        if event == "inspect" && value>0.0 {
+            return [1, value, 1]; // reserve_attempts
+        }
+    }
+    // ready
+    if phase == 1.0 {
+        if event == "dispatch" && saved>0.0 {
+            return [2, saved-1.0, 2]; // redeliver
+        }
+    }
+    // waiting
+    if phase == 2.0 {
+        if event == "fail" && saved>0.0 {
+            return [1, saved, 3]; // schedule_retry
+        }
+        if event == "fail" && saved==0.0 {
+            return [3, 0.0, 4]; // require_operator
+        }
+        if event == "ack" {
+            return [4, saved, 5]; // resolve_message
+        }
+    }
+    // parked
+    if phase == 3.0 {
+        if event == "rearm" && value>0.0 {
+            return [1, value, 1]; // reserve_attempts
+        }
+    }
+    [phase, saved, 0]
+}
+
+pub fn deadletter_replay_command(snapshot: vector) -> str {
+    if len(snapshot) != 3 { return "invalid"; }
+    let action = at(snapshot, 2);
+    if action == 0.0 { return "reject"; }
+    if action == 1.0 { return "reserve_attempts"; }
+    if action == 2.0 { return "redeliver"; }
+    if action == 3.0 { return "schedule_retry"; }
+    if action == 4.0 { return "require_operator"; }
+    if action == 5.0 { return "resolve_message"; }
+    "invalid"
+}
+
+// Stop at the first rejected event. No host effects run during replay.
+pub fn deadletter_replay_replay(events: arglist, values: vector) -> vector {
+    if args_len(events) != len(values) { return []; }
+    let mut state = deadletter_replay_start();
+    let mut i = 0;
+    while i < len(values) {
+        state = deadletter_replay_step(state, args_at(events, i), at(values, i));
+        if at(state, 2) == 0.0 { return []; }
+        i += 1;
+    }
+    state
+}

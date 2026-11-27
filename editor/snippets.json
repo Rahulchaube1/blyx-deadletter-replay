@@ -1,0 +1,27 @@
+{
+  "deadletter_replay_start": {
+    "prefix": "deadletter_replay_start",
+    "body": "deadletter_replay_start()",
+    "description": "Deadletter Replay \u00b7 Replay a dead-letter batch with an explicit per-message attempt budget and manual escalation."
+  },
+  "deadletter_replay_step": {
+    "prefix": "deadletter_replay_step",
+    "body": "deadletter_replay_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Deadletter Replay \u00b7 Replay a dead-letter batch with an explicit per-message attempt budget and manual escalation."
+  },
+  "deadletter_replay_command": {
+    "prefix": "deadletter_replay_command",
+    "body": "deadletter_replay_command(${1:snapshot})",
+    "description": "Deadletter Replay \u00b7 Replay a dead-letter batch with an explicit per-message attempt budget and manual escalation."
+  },
+  "deadletter_replay_replay": {
+    "prefix": "deadletter_replay_replay",
+    "body": "deadletter_replay_replay(${1:events}, ${2:values})",
+    "description": "Deadletter Replay \u00b7 Replay a dead-letter batch with an explicit per-message attempt budget and manual escalation."
+  },
+  "Import deadletter_replay": {
+    "prefix": "use_deadletter_replay",
+    "body": "use vendor::deadletter_replay::deadletter_replay;",
+    "description": "Import the installed Deadletter Replay module"
+  }
+}
