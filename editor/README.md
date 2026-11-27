@@ -1,10 +1,12 @@
 # Deadletter Replay
 
-![Package logo](https://github.com/Rahulchaube1/blyx-deadletter-replay/raw/v0.1.1/editor/icon.png)
+![Snowy egret](https://github.com/Rahulchaube1/blyx-deadletter-replay/raw/v0.1.2/editor/icon.png)
 
 Replay a dead-letter batch with an explicit per-message attempt budget and manual escalation.
 
-Data systems and queues · framework · 0.1.1
+Data systems and queues · framework · 0.1.2
+
+Framework bird: Snowy egret.
 
 ## Drive the workflow
 
@@ -38,11 +40,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo deadletter_replay@0.1.1
+nest demo deadletter_replay@0.1.2
 blyxc native-run deadletter_replay-demo/main.blyx
 ```
 
-Install with `nest add deadletter_replay@0.1.1` and import `vendor::deadletter_replay::deadletter_replay`.
+Install with `nest add deadletter_replay@0.1.2` and import `vendor::deadletter_replay::deadletter_replay`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 

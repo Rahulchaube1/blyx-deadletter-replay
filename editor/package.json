@@ -2,7 +2,7 @@
   "name": "blyx-deadletter-replay",
   "displayName": "Deadletter Replay for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Replay a dead-letter batch with an explicit per-message attempt budget and manual escalation.",
   "license": "MIT",
   "engines": {
