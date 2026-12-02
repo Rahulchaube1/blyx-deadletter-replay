@@ -1,0 +1,60 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use deadletter_replay;
+
+pub fn deadletter_replay_verify_install() -> i64 {
+    let mut state = deadletter_replay_start();
+    state = deadletter_replay_step(state, "inspect", 2.0);
+    if (deadletter_replay_command(state)) != "reserve_attempts" { return 1; }
+    state = deadletter_replay_step(state, "dispatch", 0.0);
+    if (deadletter_replay_command(state)) != "redeliver" { return 2; }
+    state = deadletter_replay_step(state, "fail", 0.0);
+    if (deadletter_replay_command(state)) != "schedule_retry" { return 3; }
+    state = deadletter_replay_step(state, "dispatch", 0.0);
+    if (deadletter_replay_command(state)) != "redeliver" { return 4; }
+    state = deadletter_replay_step(state, "fail", 0.0);
+    if (deadletter_replay_command(state)) != "require_operator" { return 5; }
+    if (len(deadletter_replay_step([], "bad", 0.0))) != 0 { return 6; }
+    if (deadletter_replay_command(deadletter_replay_step(deadletter_replay_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(deadletter_replay_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "inspect");
+    events = args_push(events, "dispatch");
+    events = args_push(events, "fail");
+    events = args_push(events, "dispatch");
+    events = args_push(events, "fail");
+    if (deadletter_replay_command(deadletter_replay_replay(events, [2, 0, 0, 0, 0]))) != "require_operator" { return 9; }
+    let branch_0 = deadletter_replay_step([0, 0, 0], "inspect", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && deadletter_replay_command(branch_0) == "reserve_attempts") != true { return 10; }
+    let branch_1 = deadletter_replay_step([1, 1, 0], "dispatch", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && deadletter_replay_command(branch_1) == "redeliver") != true { return 11; }
+    let branch_2 = deadletter_replay_step([2, 1, 0], "fail", 0.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && deadletter_replay_command(branch_2) == "schedule_retry") != true { return 12; }
+    let branch_3 = deadletter_replay_step([2, 0, 0], "fail", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && deadletter_replay_command(branch_3) == "require_operator") != true { return 13; }
+    let branch_4 = deadletter_replay_step([2, 0, 0], "ack", 0.0);
+    if (at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && deadletter_replay_command(branch_4) == "resolve_message") != true { return 14; }
+    let branch_5 = deadletter_replay_step([3, 0, 0], "rearm", 1.0);
+    if (at(branch_5, 0) == 1.0 && at(branch_5, 1) == 1.0 && deadletter_replay_command(branch_5) == "reserve_attempts") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn deadletter_replay_check_name(code: i64) -> str {
+    if code == 1 { return "inspect 2.0: reserve_attempts"; }
+    if code == 2 { return "dispatch 0.0: redeliver"; }
+    if code == 3 { return "fail 0.0: schedule_retry"; }
+    if code == 4 { return "dispatch 0.0: redeliver"; }
+    if code == 5 { return "fail 0.0: require_operator"; }
+    if code == 6 { return "len(deadletter_replay_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "deadletter_replay_command(deadletter_replay_step(deadletter_replay_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(deadletter_replay_replay(args_new(), [1]))"; }
+    if code == 9 { return "deadletter_replay_command(deadletter_replay_replay(events, [2, 0, 0, 0, 0]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && deadletter_replay_command(branch_0) == \"reserve_attempts\""; }
+    if code == 11 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && deadletter_replay_command(branch_1) == \"redeliver\""; }
+    if code == 12 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && deadletter_replay_command(branch_2) == \"schedule_retry\""; }
+    if code == 13 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && deadletter_replay_command(branch_3) == \"require_operator\""; }
+    if code == 14 { return "at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && deadletter_replay_command(branch_4) == \"resolve_message\""; }
+    if code == 15 { return "at(branch_5, 0) == 1.0 && at(branch_5, 1) == 1.0 && deadletter_replay_command(branch_5) == \"reserve_attempts\""; }
+    ""
+}
