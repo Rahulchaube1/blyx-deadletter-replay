@@ -1,0 +1,23 @@
+use std::cli;
+use deadletter_replay;
+use batch;
+
+fn main() {
+    let first = deadletter_replay_replay_chunk(deadletter_replay_start(), args_push(args_push(args_new(), "inspect"), "unrecognized"), [2.0, 0]);
+    let checkpoint = deadletter_replay_resume(first);
+    let tail = deadletter_replay_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "dispatch"), "fail"), "dispatch"), "fail"), [0.0, 0.0, 0.0, 0.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || deadletter_replay_command(checkpoint) != "reserve_attempts" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 4.0 { process_exit(2); }
+    let expected = deadletter_replay_replay(args_push(args_push(args_push(args_push(args_push(args_new(), "inspect"), "dispatch"), "fail"), "dispatch"), "fail"), [2.0, 0.0, 0.0, 0.0, 0.0]);
+    let recovered = deadletter_replay_resume(tail);
+    if len(recovered) != 3 || deadletter_replay_command(recovered) != "require_operator" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = deadletter_replay_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || deadletter_replay_command(deadletter_replay_resume(empty)) != "reserve_attempts" { process_exit(5); }
+    if at(deadletter_replay_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(deadletter_replay_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(deadletter_replay_resume([0, 0, -1, 0, 0])) != 0 || len(deadletter_replay_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = deadletter_replay_replay_chunk(deadletter_replay_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}

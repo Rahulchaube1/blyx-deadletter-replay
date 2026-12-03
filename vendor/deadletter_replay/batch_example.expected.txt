@@ -1,0 +1,4 @@
+Accepted events before retry
+1
+reserve_attempts
+require_operator
