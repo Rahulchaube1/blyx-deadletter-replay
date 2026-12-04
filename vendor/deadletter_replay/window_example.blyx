@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use deadletter_replay;
+
+fn main() {
+    let initial = deadletter_replay_cursor();
+    let first = deadletter_replay_replay_window(initial, 0, args_push(args_new(), "inspect"), [2.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_new(), "inspect"), "dispatch"), "fail"), "dispatch"), "fail");
+    let values = [2.0, 0.0, 0.0, 0.0, 0.0];
+    let finished = deadletter_replay_replay_window(first, 0, remaining, values);
+    let repeated = deadletter_replay_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(deadletter_replay_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
